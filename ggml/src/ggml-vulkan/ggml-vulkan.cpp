@@ -98,7 +98,7 @@ typedef struct VkPhysicalDeviceShaderBfloat16FeaturesKHR {
 } VkPhysicalDeviceShaderBfloat16FeaturesKHR;
 #endif
 
-#define ROUNDUP_POW2(M, N) (((M) + (N) - 1) & ~((N) - 1))
+#define ROUNDUP_POW2(M, N) (((M) + (N) - 1) & ~((uint64_t)((N) - 1)))
 #define CEIL_DIV(M, N) (((M) + (N)-1) / (N))
 static bool is_pow2(uint32_t x) { return x > 1 && (x & (x-1)) == 0; }
 
@@ -4838,7 +4838,7 @@ static void ggml_vk_load_shaders(vk_device& device) {
     if (device->shader_int64 && device->buffer_device_address) {
         IM2COL(_bda)
     } else {
-        IM2COL()
+        // IM2COL( )
     }
 
     ggml_vk_create_pipeline(device, device->pipeline_timestep_embedding_f32, "timestep_embedding_f32", timestep_embedding_f32_len, timestep_embedding_f32_data, "main", 2, sizeof(vk_op_timestep_embedding_push_constants), {256, 1, 1}, {}, 1);
@@ -4997,7 +4997,7 @@ static void ggml_vk_load_shaders(vk_device& device) {
         if (conv2d_UNROLL) {
             CREATE_CONVS(_unroll)
         } else {
-            CREATE_CONVS( )
+            // CREATE_CONVS( )
         }
 #undef CREATE_CONV
 #undef CREATE_CONVS

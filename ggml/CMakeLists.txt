@@ -1,5 +1,29 @@
 cmake_minimum_required(VERSION 3.14...3.28) # for add_link_options and implicit target directories.
 
+if(POLICY CMP0194)
+    cmake_policy(SET CMP0194 NEW)
+endif()
+
+if(WIN32 AND MSVC)
+    if(DEFINED ENV{VCToolsInstallDir})
+        set(CMAKE_ASM_MASM_COMPILER "$ENV{VCToolsInstallDir}/bin/Hostx64/x64/ml64.exe")
+        set(CMAKE_ASM_COMPILER "${CMAKE_ASM_MASM_COMPILER}")
+
+        if(EXISTS "${CMAKE_ASM_MASM_COMPILER}")
+            set(CMAKE_ASM_COMPILER_WORKS TRUE)
+            set(CMAKE_ASM_MASM_COMPILER_WORKS TRUE)
+            set(CMAKE_ASM_COMPILER_ID "MSVC")
+            set(CMAKE_ASM_MASM_COMPILER_ID "MSVC")
+            enable_language(ASM)
+            message(STATUS "Successfully configured ML64 assembler: ${CMAKE_ASM_MASM_COMPILER}")
+        else()
+            message(WARNING "ML64 assembler not found, falling back to C-only build")
+        endif()
+    endif()
+else()
+    enable_language(ASM)
+endif()
+
 project("ggml" C CXX ASM)
 
 ### GGML Version

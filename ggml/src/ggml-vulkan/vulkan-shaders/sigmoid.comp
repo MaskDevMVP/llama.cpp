@@ -1,6 +1,9 @@
 #version 450
 
+#ifndef GENERIC_HEAD_INCLUDED
 #include "generic_head.glsl"
+#define GENERIC_HEAD_INCLUDED
+#endif
 #include "types.glsl"
 
 #extension GL_EXT_control_flow_attributes : enable

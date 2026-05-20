@@ -8,6 +8,19 @@ endif()
 
 find_package(Vulkan COMPONENTS glslc REQUIRED)
 
+if(NOT SPIRV-Headers_DIR)
+    if(DEFINED ENV{VULKAN_SDK})
+        set(SPIRV-Headers_DIR "$ENV{VULKAN_SDK}/Lib/cmake/SPIRV-Headers")
+        set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};$ENV{VULKAN_SDK}/Lib/cmake")
+    endif()
+endif()
+
+if(NOT SPIRV-Tools_DIR)
+    if(DEFINED ENV{VULKAN_SDK})
+        set(SPIRV-Tools_DIR "$ENV{VULKAN_SDK}/Lib/cmake/SPIRV-Tools")
+    endif()
+endif()
+
 find_package(SPIRV-Headers REQUIRED)
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
